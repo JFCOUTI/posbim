@@ -9,7 +9,7 @@ Baixa o `index.html` e abre no navegador. Não precisa instalar nada, e nenhum d
 Se o repositório for publicado no GitHub Pages, o navegador também oferece instalar como aplicativo, e depois ele abre sem internet.
 
 - **Gerar IFC:** modelo IFC4 com famílias, tipos, quantitativos e sistemas de instalações.
-- **Gerar DXF:** pranchas com margens, legenda, cotas, quadros e camadas, em metros. A folha 1 (situação e locação) imprime na escala da locação, escrita na legenda: em 1:100, 1 mm = 0,1 unidade. As outras são em 1:50, com 1 mm = 0,05 unidade.
+- **Gerar DXF:** pranchas com margens, legenda, cotas, quadros e camadas, em metros. A folha 1 (situação e locação) imprime na escala da locação, escrita na legenda: em 1:100, 1 mm = 0,1 unidade. As outras são em 1:50, com 1 mm = 0,05 unidade. As cotas da folha 1 são linhas e texto, para saírem do mesmo tamanho em qualquer programa.
 - **Terreno:** na aba Dados da prancha, um polígono de 3 a 20 vértices, com lados, ângulos, diagonais, confrontantes e recuos. Qualquer medida pode ficar vazia: a prancha sai com `____` e a página diz quantas faltam para fechar a forma.
 - **Dados da prancha:** proprietário, endereço, responsável técnico, registro, ART, revisão e o resto da legenda.
 - **Salvar medidas** e **Abrir medidas:** levam o projeto para outro aparelho num arquivo JSON.

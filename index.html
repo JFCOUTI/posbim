@@ -636,6 +636,8 @@ function toDXF(F){let hn=0x20;const H=()=>(hn++).toString(16).toUpperCase(),o=[]
  const bl={};Object.keys(SIMB).forEach(k=>bl['POS_'+k]=[H(),(()=>{const d=Des();SIMB[k](d);return d.e})()]);
  // junta as folhas lado a lado
  let x=0;const E=[];F.forEach(f=>{f.e.forEach(e=>E.push({...e,p:e.p.map(q=>[q[0]+x,q[1]])}));x+=f.W+2});const Xm=x-2,Ym=Math.max(...F.map(f=>f.H));
+ // folha em outra escala: cota vira linhas e texto, porque há programa de CAD que usa uma só altura de cota no arquivo
+ for(let i=E.length;i--;)if(E[i].t=='D'&&(E[i].k||1)!=1){const o=E[i];E.splice(i,1,...geoCota(o).e.map(x=>({...x,c:o.c})))}
  let nd=0;E.forEach(e=>{if(e.t=='D'){e.g=geoCota(e);e.bn='*D'+(++nd);bl[e.bn]=[H(),e.g.e]}});
  const ent=(e,ow)=>{const c=e.c,k=(t,s)=>w(0,t,5,H(),330,ow,100,'AcDbEntity',8,c,...(e.k&&e.k!=1&&CAM[c]&&CAM[c][3]?[48,n(e.k)]:[]),100,s),p=e.p;
   if(e.t=='L'){k('LINE','AcDbLine');w(10,n(p[0][0]),20,n(p[0][1]),30,'0.0',11,n(p[1][0]),21,n(p[1][1]),31,'0.0')}
@@ -731,7 +733,7 @@ function makeIFC(m,conf,fname,GU){
  return`ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [DesignTransferView]'),'2;1');\nFILE_NAME(${S(fname)},'${ts}',(''),(''),'Casa parametrica','Casa parametrica','');\nFILE_SCHEMA(('IFC4'));\nENDSEC;\nDATA;\n${out.join('\n')}\nENDSEC;\nEND-ISO-10303-21;\n`}
 
 const $=i=>document.getElementById(i),KEY='posbim_casa',fm=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const VER0=18,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VER0=19,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mk=(t,o={},...k)=>{const e=document.createElement(t);for(const a in o)a in e?e[a]=o[a]:e.setAttribute(a,o[a]);e.append(...k);return e};let st,M,tab='plan',hi=null;const inp={},chk={},sel={},UI={};
 const stat={};PARAMS.forEach(g=>g[1].forEach(q=>stat[q[0]]=q[3]));OPEN.forEach(o=>{stat[o[0]+'.s']=o[6].includes('s')?'est':'des';stat[o[0]+'.d']=o[6].includes('d')?'est':'des'});
 const okn=(v,a,b)=>typeof v=='number'&&isFinite(v)&&v>=a&&v<=b;

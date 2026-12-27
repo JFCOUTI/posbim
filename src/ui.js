@@ -1,5 +1,5 @@
 const $=i=>document.getElementById(i),KEY='posbim_casa',fm=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const VER0=18,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VER0=19,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mk=(t,o={},...k)=>{const e=document.createElement(t);for(const a in o)a in e?e[a]=o[a]:e.setAttribute(a,o[a]);e.append(...k);return e};let st,M,tab='plan',hi=null;const inp={},chk={},sel={},UI={};
 const stat={};PARAMS.forEach(g=>g[1].forEach(q=>stat[q[0]]=q[3]));OPEN.forEach(o=>{stat[o[0]+'.s']=o[6].includes('s')?'est':'des';stat[o[0]+'.d']=o[6].includes('d')?'est':'des'});
 const okn=(v,a,b)=>typeof v=='number'&&isFinite(v)&&v>=a&&v<=b;
