@@ -9,7 +9,8 @@ Baixa o `index.html` e abre no navegador. Não precisa instalar nada, e nenhum d
 Se o repositório for publicado no GitHub Pages, o navegador também oferece instalar como aplicativo, e depois ele abre sem internet.
 
 - **Gerar IFC:** modelo IFC4 com famílias, tipos, quantitativos e sistemas de instalações.
-- **Gerar DXF:** pranchas na escala 1:50, com margens, legenda, cotas, quadros e camadas. O desenho está em metros; para imprimir, usa 1 mm = 0,05 unidade.
+- **Gerar DXF:** pranchas com margens, legenda, cotas, quadros e camadas, em metros. A folha 1 (situação e locação) imprime na escala da locação, escrita na legenda: em 1:100, 1 mm = 0,1 unidade. As outras são em 1:50, com 1 mm = 0,05 unidade.
+- **Terreno:** na aba Dados da prancha, frente, laterais, fundos, recuos, ruas e exigências do município. O que ficar vazio sai como `____`.
 - **Dados da prancha:** proprietário, endereço, responsável técnico, registro, ART, revisão e o resto da legenda.
 - **Salvar medidas** e **Abrir medidas:** levam o projeto para outro aparelho num arquivo JSON.
 
@@ -24,6 +25,7 @@ As posições das instalações são uma proposta automática. A aba Normas é u
 | `src/model.js` | medidas, paredes, aberturas, telhado, famílias e tipos |
 | `src/mep.js` | instalações, dimensionamento e verificação de normas |
 | `src/pranchas.js` | plantas, cortes, fachadas, quadros e legenda |
+| `src/terreno.js` | situação, locação, recuos e índices |
 | `src/dxf.js` | grava o DXF (AutoCAD 2000) |
 | `src/ifc.js` | grava o IFC4 |
 | `src/ui.js`, `src/pagina.html`, `src/estilo.css` | interface |

@@ -29,3 +29,5 @@ details{border-top:1px solid var(--l)}details>summary{cursor:pointer;font-size:1
 text{font-family:system-ui,sans-serif;text-anchor:middle}
 @media(max-width:900px){main{grid-template-columns:1fr}#vis{order:-1;position:static;height:auto;padding:14px}#stage{height:56vw;min-height:300px;flex:none}#pan{padding:6px 14px 50px}}
 .dd{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:4px 0}.falta{border-left:4px solid var(--e)!important}#pr svg{background:#fff}
+.rterr p{margin:6px 0;font-size:14px;line-height:1.45}
+.rterr .av{border-left:4px solid #b26a00;padding-left:8px}

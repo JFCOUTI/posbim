@@ -5,7 +5,7 @@ function toDXF(F){let hn=0x20;const H=()=>(hn++).toString(16).toUpperCase(),o=[]
  // junta as folhas lado a lado
  let x=0;const E=[];F.forEach(f=>{f.e.forEach(e=>E.push({...e,p:e.p.map(q=>[q[0]+x,q[1]])}));x+=f.W+2});const Xm=x-2,Ym=Math.max(...F.map(f=>f.H));
  let nd=0;E.forEach(e=>{if(e.t=='D'){e.g=geoCota(e);e.bn='*D'+(++nd);bl[e.bn]=[H(),e.g.e]}});
- const ent=(e,ow)=>{const c=e.c,k=(t,s)=>w(0,t,5,H(),330,ow,100,'AcDbEntity',8,c,100,s),p=e.p;
+ const ent=(e,ow)=>{const c=e.c,k=(t,s)=>w(0,t,5,H(),330,ow,100,'AcDbEntity',8,c,...(e.k&&e.k!=1&&CAM[c]&&CAM[c][3]?[48,n(e.k)]:[]),100,s),p=e.p;
   if(e.t=='L'){k('LINE','AcDbLine');w(10,n(p[0][0]),20,n(p[0][1]),30,'0.0',11,n(p[1][0]),21,n(p[1][1]),31,'0.0')}
   else if(e.t=='P'){k('LWPOLYLINE','AcDbPolyline');w(90,p.length,70,e.f?1:0);p.forEach(q=>w(10,n(q[0]),20,n(q[1])))}
   else if(e.t=='C'){k('CIRCLE','AcDbCircle');w(10,n(p[0][0]),20,n(p[0][1]),30,'0.0',40,n(e.r))}
@@ -13,7 +13,7 @@ function toDXF(F){let hn=0x20;const H=()=>(hn++).toString(16).toUpperCase(),o=[]
   else if(e.t=='T'){k('TEXT','AcDbText');w(10,n(p[0][0]),20,n(p[0][1]),30,'0.0',40,n(e.h),1,tx(e.s));if(e.rot)w(50,n(e.rot));w(7,'POSBIM');const a={l:0,c:1,r:2}[e.al];if(a)w(72,a,11,n(p[0][0]),21,n(p[0][1]),31,'0.0');w(100,'AcDbText')}
   else if(e.t=='H'){k('HATCH','AcDbHatch');w(10,'0.0',20,'0.0',30,'0.0',210,'0.0',220,'0.0',230,'1.0',2,'SOLID',70,1,71,0,91,1,92,3,72,0,73,1,93,p.length);p.forEach(q=>w(10,n(q[0]),20,n(q[1])));w(97,0,75,0,76,1,98,0)}
   else if(e.t=='I'){k('INSERT','AcDbBlockReference');w(2,'POS_'+e.n,10,n(p[0][0]),20,n(p[0][1]),30,'0.0');if(e.rot)w(50,n(e.rot))}
-  else if(e.t=='D'){const[a,b,l]=p,g=e.g;k('DIMENSION','AcDbDimension');w(2,e.bn,10,n(e.v?l[0]:b[0]),20,n(e.v?b[1]:l[1]),30,'0.0',11,n(g.mid[0]),21,n(g.mid[1]),31,'0.0',70,160,71,5,3,'POSBIM_1_50',100,'AcDbAlignedDimension',13,n(a[0]),23,n(a[1]),33,'0.0',14,n(b[0]),24,n(b[1]),34,'0.0');if(e.v)w(50,'90.0');w(100,'AcDbRotatedDimension')}};
+  else if(e.t=='D'){const[a,b,l]=p,g=e.g;k('DIMENSION','AcDbDimension');w(2,e.bn,10,n(e.v?l[0]:b[0]),20,n(e.v?b[1]:l[1]),30,'0.0',11,n(g.mid[0]),21,n(g.mid[1]),31,'0.0',70,160,...(e.tx?[1,tx(e.tx)]:[]),71,5,3,'POSBIM_1_'+ESCALA*(e.k||1),100,'AcDbAlignedDimension',13,n(a[0]),23,n(a[1]),33,'0.0',14,n(b[0]),24,n(b[1]),34,'0.0');if(e.v)w(50,'90.0');w(100,'AcDbRotatedDimension')}};
  const sec=(s,f)=>{w(0,'SECTION',2,s);f();w(0,'ENDSEC')},tab=(nm,h,q,f)=>{w(0,'TABLE',2,nm,5,h,330,0,100,'AcDbSymbolTable',70,q);if(nm=='DIMSTYLE')w(100,'AcDbDimStyleTable',71,1,340,hd.dimsty);f();w(0,'ENDTAB')},rec=(t,h,ow,s)=>w(0,t,t=='DIMSTYLE'?105:5,h,330,ow,100,'AcDbSymbolTableRecord',100,s);
  const corpo=()=>{
  sec('CLASSES',()=>{});
@@ -23,7 +23,7 @@ function toDXF(F){let hn=0x20;const H=()=>(hn++).toString(16).toUpperCase(),o=[]
   tab('LAYER',hd.layer,Object.keys(CAM).length+1,()=>{const L=(s,c,lw,lt)=>{rec('LAYER',H(),hd.layer,'AcDbLayerTableRecord');w(2,s,70,0,62,c,6,lt||'Continuous',370,lw,390,hd.plotst)};L('0',7,25);for(const k in CAM)L(k,CAM[k][0],CAM[k][2],CAM[k][3])});
   tab('STYLE',hd.style,2,()=>{[['Standard',H()],['POSBIM',hd.sty]].forEach(([s,h])=>{rec('STYLE',h,hd.style,'AcDbTextStyleTableRecord');w(2,s,70,0,40,'0.0',41,'1.0',50,'0.0',71,0,42,'0.125',3,'arial.ttf',4,'')})});
   tab('VIEW',hd.view,0,()=>{});tab('UCS',hd.ucs,0,()=>{});tab('APPID',hd.appid,1,()=>{rec('APPID',H(),hd.appid,'AcDbRegAppTableRecord');w(2,'ACAD',70,0)});
-  tab('DIMSTYLE',hd.dimstyle,2,()=>{[['Standard',H()],['POSBIM_1_50',hd.dimsty]].forEach(([s,h])=>{rec('DIMSTYLE',h,hd.dimstyle,'AcDbDimStyleTableRecord');w(2,s,70,0,40,'1.0',41,n(1.8*MM),42,n(1.2*MM),43,n(3.75*MM),44,n(1.2*MM),140,n(2.5*MM),141,n(2.5*MM),142,n(.9*MM),144,'1.0',147,n(.8*MM),73,0,74,0,77,1,271,2,278,44,340,hd.sty)})});
+  const KS=[...new Set(F.map(f=>f.k||1))].filter(z=>z!=1);tab('DIMSTYLE',hd.dimstyle,2+KS.length,()=>{[['Standard',H(),1],['POSBIM_1_50',hd.dimsty,1],...KS.map(z=>['POSBIM_1_'+ESCALA*z,H(),z])].forEach(([s,h,z])=>{rec('DIMSTYLE',h,hd.dimstyle,'AcDbDimStyleTableRecord');w(2,s,70,0,40,n(z),41,n(1.8*MM),42,n(1.2*MM),43,n(3.75*MM),44,n(1.2*MM),140,n(2.5*MM),141,n(2.5*MM),142,n(.9*MM),144,'1.0',147,n(.8*MM),73,0,74,0,77,1,271,2,278,44,340,hd.sty)})});
   const B=[['*Model_Space',hd.mod,hd.lm],['*Paper_Space',hd.pap,hd.lp],...Object.keys(bl).map(k=>[k,bl[k][0],0])];tab('BLOCK_RECORD',hd.block,B.length,()=>B.forEach(([s,h,l])=>{rec('BLOCK_RECORD',h,hd.block,'AcDbBlockTableRecord');w(2,s,340,l)}))});
  sec('BLOCKS',()=>{const B=(s,h,es,pp)=>{const e=(t,c)=>{w(0,t,5,H(),330,h,100,'AcDbEntity');if(pp)w(67,1);w(8,'0',100,c)};e('BLOCK','AcDbBlockBegin');w(2,s,70,s.startsWith('*D')?1:0,10,'0.0',20,'0.0',30,'0.0',3,s,1,'');es.forEach(q=>ent({...q,c:'0'},h));e('ENDBLK','AcDbBlockEnd')};B('*Model_Space',hd.mod,[]);B('*Paper_Space',hd.pap,[],1);for(const k in bl)B(k,...bl[k])});
  const od=e=>e.t=='H'?0:1;sec('ENTITIES',()=>E.sort((a,b)=>od(a)-od(b)).forEach(e=>ent(e,hd.mod)));
