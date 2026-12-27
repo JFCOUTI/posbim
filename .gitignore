@@ -1,0 +1,6 @@
+*.json
+!src/guids.json
+*.ifc
+*.dxf
+*.jpg
+node_modules/
