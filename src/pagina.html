@@ -1,8 +1,9 @@
 <header><h1 id="ttl"></h1><div class="s" id="prog"></div>
 <label>Versão <input type="text" id="ver" style="width:52px" inputmode="numeric"></label>
+<label>Tema <select id="tema" style="width:auto"><option value="auto">Automático</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
 <button class="pr" id="bifc">Gerar IFC</button><button class="pr" id="bdxf">Gerar DXF</button><button id="bjs">Salvar medidas</button><label class="fl">Abrir medidas<input type="file" id="fjs" accept=".json" hidden></label><button id="brs">Voltar ao original</button></header>
 <main><section id="pan"><div class="tabs" role="tablist" id="ptabs"><button role="tab" data-p="casa">Casa</button><button role="tab" data-p="inst">Instalações</button><button role="tab" data-p="tipos">Categorias, famílias e tipos</button><button role="tab" data-p="proj">Dados da prancha</button></div>
-<div class="lg" style="margin:12px 0"><span><i style="background:#aab4ad"></i>Do desenho</span><span><i style="background:var(--e)"></i>Estimada ou proposta</span><span><i style="background:var(--g)"></i>Conferida</span></div>
+<div class="lg" style="margin:12px 0"><span><i style="background:var(--n)"></i>Do desenho</span><span><i style="background:var(--e)"></i>Estimada ou proposta</span><span><i style="background:var(--g)"></i>Conferida</span></div>
 <div id="casa"><p style="margin:0 0 10px">Medidas em metros. O que tu digitas passa a valer como conferido. O botão + cria um tipo novo a partir do atual, só para aquele elemento.</p></div>
 <div id="inst" hidden></div><div id="tipos" hidden></div><div id="proj" hidden></div></section>
 <section id="vis"><dl class="kp card" id="kp" style="margin:0"></dl><div class="card" id="warn" hidden></div>
